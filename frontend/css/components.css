@@ -1,3 +1,7 @@
+[hidden] {
+  display: none !important;
+}
+
 /* Sidebar Nav Items */
 .nav-item {
   width: 100%;
