@@ -1,14 +1,20 @@
 /**
- * Platform Overview view showing live FastAPI telemetry and module roadmap.
+ * Platform Overview view showing live FastAPI telemetry and active workspaces.
  */
 
 import { CONFIG, DEFAULT_MODULES } from "../config.js";
 import { escapeHtml, renderKpiCard, statusMeta } from "../ui.js";
 
+const ACTIVE_WORKSPACE_IDS = new Set(["data-intelligence", "machine-learning"]);
+
 export function renderOverview(container, state, navigateTo) {
   const health = state.health;
   const isOnline = state.connectionState === "online" && health;
-  const modules = isOnline ? health.modules : DEFAULT_MODULES;
+  const rawModules = isOnline ? health.modules : DEFAULT_MODULES;
+  const modules = rawModules.filter(
+    (mod) => ACTIVE_WORKSPACE_IDS.has(mod.id) && mod.status === "active"
+  );
+  const visibleModules = modules.length > 0 ? modules : DEFAULT_MODULES;
 
   const kpis = [
     {
@@ -27,9 +33,9 @@ export function renderOverview(container, state, navigateTo) {
       meta: "FastAPI + Vanilla JS",
     },
     {
-      label: "Platform Modules",
-      value: `${modules.length} Domains`,
-      meta: `${modules.filter((m) => m.status === "active").length} Active · Phase 2 Live`,
+      label: "Active Workspaces",
+      value: `${visibleModules.length} Modules`,
+      meta: "Data Intelligence & Machine Learning",
     },
   ];
 
@@ -80,10 +86,10 @@ export function renderOverview(container, state, navigateTo) {
       <div class="card">
         <div class="section-header">
           <div>
-            <h2 class="section-title">Active Workspaces: Phase 1 & Phase 2</h2>
+            <h2 class="section-title">Active Workspaces</h2>
             <p class="section-subtitle">Data Intelligence & Machine Learning Engine are live</p>
           </div>
-          <span class="nav-tag nav-tag-active">Phase 2 Active</span>
+          <span class="nav-tag nav-tag-active">Ready</span>
         </div>
         <p class="module-desc" style="margin-bottom: 16px;">
           Upload and profile CSV datasets in Data Intelligence, then reuse them directly in the Machine Learning Engine to train Scikit-learn pipelines, inspect metrics and feature importance, compare models, and run live predictions.
@@ -102,21 +108,20 @@ export function renderOverview(container, state, navigateTo) {
     <section>
       <div class="section-header">
         <div>
-          <h2 class="section-title">NexusAI Architecture Modules</h2>
-          <p class="section-subtitle">Ten integrated AI & Data Science domains across eight development phases</p>
+          <h2 class="section-title">NexusAI Workspaces</h2>
+          <p class="section-subtitle">Available Data Science and Machine Learning modules</p>
         </div>
       </div>
       <div class="module-grid">
-        ${modules
+        ${visibleModules
           .map((mod) => {
             const meta = statusMeta(mod.status);
             return `
               <article class="card card-interactive" data-module-id="${escapeHtml(mod.id)}" tabindex="0" role="button">
                 <div class="module-card-top">
-                  <span class="phase-chip">PHASE ${escapeHtml(mod.phase)}</span>
+                  <h3 class="module-title" style="margin-bottom: 0;">${escapeHtml(mod.name)}</h3>
                   <span class="nav-tag ${meta.tagClass}">${escapeHtml(meta.label)}</span>
                 </div>
-                <h3 class="module-title">${escapeHtml(mod.name)}</h3>
                 <p class="module-desc">${escapeHtml(mod.description)}</p>
               </article>
             `;

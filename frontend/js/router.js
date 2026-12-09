@@ -7,7 +7,6 @@ import { NAV_SECTIONS } from "./config.js";
 import { renderDataIntelligence } from "./modules/data_intelligence.js";
 import { renderMlEngine } from "./modules/ml_engine.js";
 import { renderOverview } from "./modules/overview.js";
-import { renderPlaceholderModule } from "./modules/placeholders.js";
 
 const ALL_ITEMS = NAV_SECTIONS.flatMap((section) => section.items);
 let lastRenderedRoute = null;
@@ -21,6 +20,11 @@ export function getRouteFromHash() {
 export function renderRoute(routeId, elements, state, navigateTo) {
   const activeItem = ALL_ITEMS.find((item) => item.id === routeId) || ALL_ITEMS[0];
 
+  const currentHash = window.location.hash.replace(/^#/, "").trim();
+  if ((routeId !== activeItem.id || (currentHash && currentHash !== activeItem.id)) && currentHash !== activeItem.id) {
+    window.location.hash = activeItem.id;
+  }
+
   if (lastRenderedRoute && lastRenderedRoute !== activeItem.id) {
     destroyAllCharts();
   }
@@ -33,14 +37,12 @@ export function renderRoute(routeId, elements, state, navigateTo) {
     btn.classList.toggle("is-active", btn.dataset.route === activeItem.id);
   });
 
-  if (activeItem.id === "overview") {
-    renderOverview(elements.workspace, state, navigateTo);
-  } else if (activeItem.id === "data-intelligence") {
+  if (activeItem.id === "data-intelligence") {
     renderDataIntelligence(elements.workspace, state, navigateTo);
   } else if (activeItem.id === "machine-learning") {
     renderMlEngine(elements.workspace, state, navigateTo);
   } else {
-    renderPlaceholderModule(elements.workspace, activeItem.id, state, navigateTo);
+    renderOverview(elements.workspace, state, navigateTo);
   }
 }
 
