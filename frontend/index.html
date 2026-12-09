@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusAI — Autonomous Intelligence Platform</title>
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">N</div>
+          <div class="brand-text">
+            <span class="brand-name">NexusAI</span>
+            <span class="brand-subtitle">Intelligence Platform</span>
+          </div>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn mobile-only" type="button" aria-label="Close navigation">
+          &times;
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="phase-pill">
+          <span class="phase-pill-label">Active Phase</span>
+          <span class="phase-pill-value">Phase 1 · Milestone 1.1</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-open-btn" class="icon-btn mobile-only" type="button" aria-label="Open navigation">
+            &#9776;
+          </button>
+          <div>
+            <h1 id="view-title" class="view-title">Platform Overview</h1>
+            <p id="view-subtitle" class="view-subtitle">Centralized architecture and live service telemetry</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div id="connection-badge" class="status-badge status-checking" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="connection-text">Checking API...</span>
+            <span id="connection-latency" class="latency-text"></span>
+          </div>
+          <button id="refresh-health-btn" class="btn btn-secondary btn-sm" type="button">
+            Refresh
+          </button>
+          <a id="api-docs-link" class="btn btn-ghost btn-sm" href="http://127.0.0.1:8000/docs" target="_blank" rel="noopener noreferrer">
+            API Docs
+          </a>
+        </div>
+      </header>
+
+      <main id="workspace" class="workspace" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <script src="./js/vendor/chart.umd.min.js"></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
+
