@@ -4,7 +4,7 @@
 
 import { CONFIG } from "./config.js";
 
-const DEFAULT_API_ORIGIN = "http://127.0.0.1:8000";
+const DEFAULT_API_ORIGIN = "https://nexusai-yqgk.onrender.com";
 const UPLOAD_AND_PROFILE_TIMEOUT_MS = 30000;
 
 export function getApiBaseUrl() {

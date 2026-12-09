@@ -3,8 +3,8 @@
  */
 
 export const CONFIG = {
-  API_BASE_URL: "http://127.0.0.1:8000/api/v1",
-  DOCS_URL: "http://127.0.0.1:8000/docs",
+  API_BASE_URL: "https://nexusai-yqgk.onrender.com/api/v1",
+  DOCS_URL: "https://nexusai-yqgk.onrender.com/docs",
   HEALTH_POLL_INTERVAL_MS: 15000,
   REQUEST_TIMEOUT_MS: 4500,
   MAX_UPLOAD_SIZE_MB: 25,
