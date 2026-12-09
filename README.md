@@ -1,175 +1,156 @@
-
-<div align="center">
+ <div align="center">
 
 # ⚡ NexusAI — Autonomous Intelligence Platform
 
 **A modular AI intelligence platform engineered with strict separation between a versioned FastAPI REST backend and a zero-CDN Vanilla HTML5 / CSS3 / JavaScript dark SaaS frontend.**
 
-[![GitHub Repository](https://img.shields.io/badge/GitHub-View_Repository-181717?style=for-the-badge&logo=github)](https://github.com/aryanpati31/NexusAI)
-[![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-REST_API-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-ML_Engine-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![Live Demo](https://img.shields.io/badge/🚀_Live_App-Launch_NexusAI-6366F1?style=for-the-badge)](https://nexusai-frontend-isd7.onrender.com/)
 
-<br/>
+[![API Docs](https://img.shields.io/badge/📡_Live_API-Swagger_UI-009688?style=for-the-badge)](https://nexusai-yqgk.onrender.com/docs)
+[![ReDoc](https://img.shields.io/badge/📘_API_Ref-ReDoc-0EA5E9?style=for-the-badge)](https://nexusai-yqgk.onrender.com/redoc)
+[![GitHub](https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github)](https://github.com/aryanpati31/NexusAI)
 
+<br />
+
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-REST_API-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-ML_Engine-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-Data_Profiling-150458?style=flat-square&logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-Scientific_Computing-013243?style=flat-square&logo=numpy&logoColor=white)
 ![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-ES_Modules-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Chart.js](https://img.shields.io/badge/Chart.js-v4.4.7-FF6384?style=flat-square&logo=chartdotjs&logoColor=white)
-![Pytest](https://img.shields.io/badge/Pytest-71_Tests_Passed-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
-![Status](https://img.shields.io/badge/Phases-1_%26_2_Completed-22C55E?style=flat-square)
+![Chart.js](https://img.shields.io/badge/Chart.js-v4.4.7_Vendored-FF6384?style=flat-square&logo=chartdotjs&logoColor=white)
+![Status](https://img.shields.io/badge/Completed_Phases-1_%26_2-22C55E?style=flat-square)
 
-<br/>
-
-[Repository](https://github.com/aryanpati31/NexusAI) •
-[Source Code](https://github.com/aryanpati31/NexusAI/tree/main) •
-[Issues](https://github.com/aryanpati31/NexusAI/issues) •
-[Commit History](https://github.com/aryanpati31/NexusAI/commits/main)
-
-<br/>
-
-<a href="#overview">Overview</a> •
-<a href="#capabilities">Capabilities</a> •
-<a href="#roadmap">Roadmap</a> •
-<a href="#technology-stack">Tech Stack</a> •
-<a href="#architecture">Architecture</a> •
-<a href="#installation">Installation</a> •
-<a href="#api-reference">API Reference</a>
+<p align="center">
+  <a href="#-live-links">Live Links</a> •
+  <a href="#-overview--implemented-capabilities">Capabilities</a> •
+  <a href="#-roadmap">Roadmap</a> •
+  <a href="#️-technology-stack">Tech Stack</a> •
+  <a href="#-installation--startup">Quick Start</a> •
+  <a href="#-api-endpoint-reference">API Reference</a> •
+  <a href="#️-important-limitations">Limitations</a>
+</p>
 
 </div>
 
 ---
 
-<a id="overview"></a>
+## 🌐 Live Links
 
-## 🚀 Overview
-
-NexusAI is a modular AI intelligence platform designed to simplify structured dataset exploration and machine learning development through an interactive web application.
-
-The platform combines a versioned **FastAPI REST backend** with a **Vanilla JavaScript frontend**, providing an integrated environment for dataset ingestion, automated profiling, machine learning model training, evaluation, comparison, persistence, and prediction.
-
-<a id="capabilities"></a>
-
-## ⚡ Implemented Capabilities
-
-### 🟢 Phase 1 — Platform Foundation & Data Intelligence
-
-- **Platform Core:** Versioned FastAPI REST API (`/api/v1`), Pydantic Settings, structured logging, global JSON exception handling, CORS middleware, and health telemetry.
-- **Hardened CSV Ingestion:** Drag-and-drop and file-picker upload, 25 MB default limit, `.csv` validation, null-byte rejection, UUID-based storage, SHA-256 checksums, and malformed CSV rollback.
-- **Dataset Management:** Dataset listing, metadata inspection, preview, and deletion.
-- **Safe Data Preview:** 10-row preview with XSS-safe escaping and null-value badges.
-- **Automated Profiling:** Dataset shape, duplicate rows, memory usage, logical type inference, missing-value analysis, numeric statistics, and categorical frequencies.
-- **Interactive Visualizations:** Locally vendored Chart.js v4.4.7.
-
-### 🟢 Phase 2 — Machine Learning Engine
-
-- **Zero-Copy Dataset Reuse:** Uses Phase 1 datasets through `dataset_id` without duplicating CSV files.
-- **Target Inspection:** Automatic classification/regression suggestions, ambiguous target detection, manual task overrides, and datetime feature warnings.
-- **Leakage-Free Preprocessing:** Scikit-learn `ColumnTransformer` and `Pipeline`, `SimpleImputer`, `StandardScaler`, `MinMaxScaler`, `OneHotEncoder`, and `OrdinalEncoder`.
-- **Training Configuration:** Configurable test split, random state, and safe stratification fallback.
-- **Classification Metrics:** Accuracy, weighted precision, recall, F1-score, confusion matrix, and feature importance.
-- **Regression Metrics:** MAE, MSE, RMSE, R², actual-versus-predicted and residual plots.
-- **Model Persistence:** Joblib artifacts, JSON metadata, atomic writes, and SHA-256 integrity verification.
-- **Model Comparison:** Compatibility validation using dataset checksum, target, task, and split parameters.
-- **Inference:** Single and batch prediction, strict input validation, and unseen-category handling.
-- **Interactive ML Workspace:** Model training, metrics, charts, model comparison, and prediction interface.
+| Service | Environment | Live Link |
+| :--- | :--- | :--- |
+| **NexusAI Web App** | Production / Demo | [Launch Application](https://nexusai-frontend-isd7.onrender.com/) |
+| **FastAPI Backend** | REST API Root | [Open Backend](https://nexusai-yqgk.onrender.com/) |
+| **Swagger UI** | Interactive API Docs | [Explore API](https://nexusai-yqgk.onrender.com/docs) |
+| **ReDoc** | API Specification | [View API Reference](https://nexusai-yqgk.onrender.com/redoc) |
+| **Health Telemetry** | Service Status | [Check API Health](https://nexusai-yqgk.onrender.com/api/v1/health) |
+| **GitHub Repository** | Source Code | [View Repository](https://github.com/aryanpati31/NexusAI) |
 
 ---
 
-<a id="roadmap"></a>
+## 🚀 Overview & Implemented Capabilities
+
+### 🟢 Phase 1 — Platform Foundation & Data Intelligence `COMPLETED`
+
+- **Platform Core:** Versioned FastAPI REST API (`/api/v1`), Pydantic Settings configuration, structured logging, global JSON exception handling, CORS middleware, and `/api/v1/health` service telemetry.
+
+- **Data Intelligence Workspace:**
+  - **Hardened CSV Ingestion:** Drag-and-drop or file-picker upload with a configurable 25 MB default size limit, `.csv` extension validation, null-byte rejection, UUID-keyed local storage (`LocalDatasetStore`), SHA-256 checksums, and automatic rollback on malformed CSVs.
+  - **Dataset Management:** Listing, metadata inspection, and inline-confirmed deletion.
+  - **Safe Data Preview:** Horizontally scrollable 10-row dataset preview with XSS-safe escaping and explicit null badges.
+  - **Automated Profiling (`DataIntelligenceService`):** Shape, duplicate rows, memory usage, logical type inference (`numeric`, `categorical`, `datetime`, `boolean`), missing-value analysis, numeric quartiles/mean/std, top-10 categorical frequencies, and locally vendored Chart.js v4.4.7 visualizations.
+
+### 🟢 Phase 2 — Machine Learning Engine `COMPLETED`
+
+- **Zero-Copy Dataset Reuse:** References Phase 1 uploaded datasets by `dataset_id` through `LocalDatasetStore` and `DataIntelligenceService.load_dataframe()` without duplicating CSVs.
+
+- **Target Inspection & Override:** Suggests classification vs. regression automatically, flags ambiguous discrete numeric targets with explanations, supports manual task overrides, and detects unsupported datetime feature columns with warnings.
+
+- **Leakage-Free Preprocessing (`ColumnTransformer` + `Pipeline`):** Fitted strictly on training splits using `SimpleImputer` for numeric/categorical features, `StandardScaler` / `MinMaxScaler` / `None`, sparse `OneHotEncoder(handle_unknown="ignore", max_categories=50)` or `OrdinalEncoder`, plus configurable `test_size`, `random_state`, and safe stratification fallback for rare classes.
+
+- **Classification Algorithms:**
+  - Logistic Regression
+  - Decision Tree Classifier
+  - Random Forest Classifier
+  - K-Nearest Neighbors (KNN)
+
+- **Regression Algorithms:**
+  - Linear Regression
+  - Decision Tree Regressor
+  - Random Forest Regressor
+
+- **Evaluation & Diagnostics:**
+  - **Classification:** Accuracy, weighted Precision/Recall/F1, accessible Confusion Matrix table, and normalized feature importance.
+  - **Regression:** MAE, MSE, RMSE, R², Actual vs. Predicted scatter chart, and Residual scatter chart.
+
+- **Model Persistence & Comparison:** Atomic `.tmp → os.replace` writes (`LocalModelStore`) storing UUID-keyed `.joblib` and `.meta.json` artifacts with SHA-256 verification on load. Side-by-side comparison is validated against dataset SHA-256, target column, task type, and split parameters.
+
+- **Single & Batch Inference:** Strict feature schema, scalar type, and finite-number validation (1–100 records), handling unseen categories safely even if the source CSV is later deleted.
+
+---
 
 ## 🗺️ Roadmap
 
 | Phase | Module | Status |
-|---|---|---|
-| Phase 1 | Platform Foundation & Data Intelligence | 🟢 Completed |
-| Phase 2 | Machine Learning Engine | 🟢 Completed |
-| Phase 3 | Deep Learning | ⚪ Planned |
-| Phase 4 | Computer Vision & NLP | ⚪ Planned |
-| Phase 5 | Generative AI & RAG | ⚪ Planned |
-| Phase 6 | Multi-Agent Systems | ⚪ Planned |
-| Phase 7 | Reinforcement Learning & MLOps | ⚪ Planned |
+| :--- | :--- | :--- |
+| **Phase 1** | Platform Foundation & Data Intelligence | 🟢 Completed |
+| **Phase 2** | Machine Learning Engine | 🟢 Completed |
+| **Phase 3** | Deep Learning & Computer Vision | ⚪ Planned |
+| **Phase 4** | NLP, Generative AI & RAG | ⚪ Planned |
+| **Phase 5** | Multi-Agent Systems | ⚪ Planned |
+| **Phase 6** | Reinforcement Learning | ⚪ Planned |
+| **Phase 7** | Evaluation & MLOps | ⚪ Planned |
 
-*Only Phases 1 and 2 are implemented. Future phases are planned extensions.*
+*The current public application implements Phase 1 and Phase 2. Future modules are not part of the deployed application.*
 
 ---
-
-<a id="technology-stack"></a>
 
 ## 🛠️ Technology Stack
 
 | Layer | Technologies |
-|---|---|
-| Backend | [Python 3.12](https://www.python.org/), [FastAPI](https://fastapi.tiangolo.com/), [Uvicorn](https://www.uvicorn.org/) |
-| Data Processing | [Pandas](https://pandas.pydata.org/), [NumPy](https://numpy.org/) |
-| Machine Learning | [Scikit-learn](https://scikit-learn.org/), [Joblib](https://joblib.readthedocs.io/) |
-| Frontend | HTML5, CSS3, [JavaScript ES Modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) |
-| Visualization | [Chart.js 4.4.7](https://www.chartjs.org/) |
-| Validation | [Pydantic](https://docs.pydantic.dev/) |
-| Testing | [Pytest](https://docs.pytest.org/), [HTTPX](https://www.python-httpx.org/) |
-| Package Management | [uv](https://docs.astral.sh/uv/) |
-| Version Control | [Git](https://git-scm.com/), [GitHub](https://github.com/) |
+| :--- | :--- |
+| **Backend** | Python 3.12, FastAPI, Uvicorn, Pydantic v2, `pydantic-settings`, `python-multipart` |
+| **Data & ML** | Pandas, NumPy, Scikit-learn, Joblib |
+| **Frontend** | HTML5, CSS3, Vanilla JavaScript ES Modules |
+| **Visualizations** | Locally vendored Chart.js v4.4.7 |
+| **Tooling & Testing** | `uv`, `pytest`, `httpx`, Git |
+| **Deployment** | Render Static Site and Render Web Service |
 
 ---
 
-<a id="architecture"></a>
-
-## 🏗️ Architecture
+## 🏗️ System Architecture
 
 ```text
-                       USER
-                         |
-                         v
-              +----------------------+
-              |   NEXUSAI FRONTEND   |
-              | HTML / CSS / JS      |
-              +----------------------+
-                         |
-                         v
-              +----------------------+
-              |    FASTAPI REST      |
-              |      /api/v1         |
-              +----------------------+
-                         |
-                +--------+--------+
-                |                 |
-                v                 v
-       +----------------+ +----------------+
-       | DATA           | | MACHINE        |
-       | INTELLIGENCE   | | LEARNING       |
-       +----------------+ +----------------+
-                |                 |
-                v                 v
-       +----------------+ +----------------+
-       | DATA PROFILING | | MODEL TRAINING |
-       | & EDA          | | & EVALUATION   |
-       +----------------+ +----------------+
-                |                 |
-                v                 v
-       +----------------+ +----------------+
-       | DATASET        | | MODEL          |
-       | STORAGE        | | STORAGE        |
-       +----------------+ +----------------+
-                |                 |
-                +--------+--------+
-                         |
-                         v
-                 LOCAL FILESYSTEM
+                   USER
+                    |
+                    v
+          NEXUSAI WEB DASHBOARD
+          HTML / CSS / JavaScript
+                    |
+                    v
+               REST API
+                    |
+                    v
+             FASTAPI BACKEND
+                    |
+             +------+------+
+             |             |
+             v             v
+       DATA INTELLIGENCE  ML ENGINE
+             |             |
+             v             v
+        DATA PROFILING  MODEL TRAINING
+          AND EDA       AND EVALUATION
+             |             |
+             +------+------+
+                    |
+                    v
+             RESULTS & INSIGHTS
+                    |
+                    v
+              WEB DASHBOARD
 ```
 
-### Architecture Principles
-
-- Modular backend services.
-- Versioned REST API.
-- Separation of routes, schemas, services, and storage.
-- Reusable dataset infrastructure.
-- Independent frontend workspaces.
-- Persistent local dataset and model storage.
-- Centralized configuration and exception handling.
-
 ---
-
-<a id="project-structure"></a>
 
 ## 📂 Project Structure
 
@@ -186,11 +167,30 @@ NexusAI/
 ├── backend/
 │   ├── main.py
 │   ├── core/
+│   │   ├── config.py
+│   │   ├── logging.py
+│   │   └── exceptions.py
+│   │
 │   ├── api/
 │   │   └── v1/
+│   │       ├── health.py
+│   │       ├── datasets.py
+│   │       ├── ml.py
+│   │       └── router.py
+│   │
 │   ├── schemas/
+│   │   ├── health.py
+│   │   ├── dataset.py
+│   │   └── ml.py
+│   │
 │   ├── services/
+│   │   ├── data_intelligence.py
+│   │   └── ml_engine.py
+│   │
 │   ├── storage/
+│   │   ├── file_store.py
+│   │   └── model_store.py
+│   │
 │   └── data/
 │       ├── uploads/
 │       └── models/
@@ -198,6 +198,10 @@ NexusAI/
 ├── frontend/
 │   ├── index.html
 │   ├── css/
+│   │   ├── variables.css
+│   │   ├── layout.css
+│   │   └── components.css
+│   │
 │   └── js/
 │       ├── api.js
 │       ├── charts.js
@@ -205,7 +209,13 @@ NexusAI/
 │       ├── main.js
 │       ├── router.js
 │       ├── ui.js
+│       │
 │       ├── modules/
+│       │   ├── overview.js
+│       │   ├── data_intelligence.js
+│       │   ├── ml_engine.js
+│       │   └── placeholders.js
+│       │
 │       └── vendor/
 │           ├── chart.umd.min.js
 │           └── LICENSE.md
@@ -225,24 +235,6 @@ NexusAI/
 
 ---
 
-<a id="algorithms"></a>
-
-## 🤖 Supported Machine Learning Algorithms
-
-| Task | Algorithm ID | Algorithm |
-|---|---|---|
-| Classification | `logistic_regression` | Logistic Regression |
-| Classification | `decision_tree_classifier` | Decision Tree Classifier |
-| Classification | `random_forest_classifier` | Random Forest Classifier |
-| Classification | `knn_classifier` | K-Nearest Neighbors |
-| Regression | `linear_regression` | Linear Regression |
-| Regression | `decision_tree_regressor` | Decision Tree Regressor |
-| Regression | `random_forest_regressor` | Random Forest Regressor |
-
----
-
-<a id="installation"></a>
-
 ## ⚙️ Installation & Startup
 
 ### Prerequisites
@@ -251,205 +243,150 @@ NexusAI/
 - Git
 - uv package manager
 
-### 1. Clone Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/aryanpati31/NexusAI.git
 cd NexusAI
 ```
 
-### 2. Create Virtual Environment
+### 2. Install dependencies
 
-```powershell
-uv venv --python 3.12
+```bash
+uv sync --frozen
 ```
 
-### 3. Activate Environment
+### 3. Start the backend
 
-```powershell
-.\.venv\Scripts\Activate.ps1
+```bash
+uv run --python 3.12 uvicorn backend.main:app --reload --port 8000
 ```
 
-### 4. Install Dependencies
+Backend:
 
-```powershell
-uv sync
-```
+`http://127.0.0.1:8000`
 
-### 5. Configure Environment
+Swagger Documentation:
 
-```powershell
-Copy-Item .env.example .env
-```
+`http://127.0.0.1:8000/docs`
 
-### 6. Start Backend
+### 4. Start the frontend
 
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
-```
+Serve the `frontend` directory using a local static development server, such as VS Code Live Server.
 
-**Local Backend:** http://127.0.0.1:8000
-
-**Local Swagger UI:** http://127.0.0.1:8000/docs
-
-**Local ReDoc:** http://127.0.0.1:8000/redoc
-
-### 7. Start Frontend
-
-Open another terminal:
-
-```powershell
-.\.venv\Scripts\python.exe -m http.server 5500 --directory frontend
-```
-
-**Local Application:** http://127.0.0.1:5500
-
-> These localhost links work only on a computer where NexusAI is running. They are not public deployment links.
+Open the generated local frontend URL in your browser.
 
 ---
-
-<a id="workflow"></a>
-
-## 📊 Application Workflow
-
-### Data Intelligence
-
-1. Open the Data Intelligence workspace.
-2. Upload a CSV dataset.
-3. Inspect the dataset preview.
-4. Review missing values and statistical summaries.
-5. Explore generated charts and profiles.
-
-### Machine Learning
-
-1. Open the Machine Learning workspace.
-2. Select an uploaded dataset.
-3. Inspect and select the target column.
-4. Choose classification or regression.
-5. Configure preprocessing and feature selection.
-6. Select an algorithm.
-7. Configure the training/testing split.
-8. Train and save the model.
-9. Review evaluation metrics and visualizations.
-10. Compare saved models.
-11. Generate predictions.
-
----
-
-<a id="api-reference"></a>
 
 ## 📡 API Endpoint Reference
 
-All application endpoints are organized under `/api/v1`.
+The backend exposes versioned REST endpoints under `/api/v1`.
 
-### System & Dataset APIs
+| Category | Endpoint | Method | Purpose |
+| :--- | :--- | :--- | :--- |
+| System | `/api/v1/health` | GET | Health status |
+| Datasets | `/api/v1/datasets` | GET | List datasets |
+| Datasets | `/api/v1/datasets` | POST | Upload CSV |
+| Datasets | `/api/v1/datasets/{id}` | GET | Dataset details |
+| Datasets | `/api/v1/datasets/{id}` | DELETE | Delete dataset |
+| Datasets | `/api/v1/datasets/{id}/preview` | GET | Preview dataset |
+| Datasets | `/api/v1/datasets/{id}/profile` | GET | Profile dataset |
+| ML | `/api/v1/ml/algorithms` | GET | List algorithms |
+| ML | `/api/v1/ml/inspect` | POST | Inspect target |
+| ML | `/api/v1/ml/train` | POST | Train model |
+| ML | `/api/v1/ml/models` | GET | List trained models |
+| ML | `/api/v1/ml/models/{id}` | GET | Model details |
+| ML | `/api/v1/ml/models/{id}` | DELETE | Delete model |
+| ML | `/api/v1/ml/predict` | POST | Generate predictions |
+| ML | `/api/v1/ml/compare` | POST | Compare models |
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Service metadata |
-| GET | `/api/v1/health` | Backend health |
-| POST | `/api/v1/datasets` | Upload CSV |
-| GET | `/api/v1/datasets` | List datasets |
-| GET | `/api/v1/datasets/{dataset_id}` | Dataset metadata |
-| GET | `/api/v1/datasets/{dataset_id}/preview` | Dataset preview |
-| GET | `/api/v1/datasets/{dataset_id}/profile` | Dataset profile |
-| DELETE | `/api/v1/datasets/{dataset_id}` | Delete dataset |
+For complete request schemas, parameters, and responses:
 
-### Machine Learning APIs
+**[Open Interactive Swagger Documentation](https://nexusai-yqgk.onrender.com/docs)**
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/v1/ml/algorithms` | List algorithms |
-| POST | `/api/v1/ml/inspect-target` | Inspect target |
-| POST | `/api/v1/ml/train` | Train model |
-| GET | `/api/v1/ml/models` | List saved models |
-| GET | `/api/v1/ml/models/{model_id}` | Model details |
-| POST | `/api/v1/ml/models/{model_id}/predict` | Generate predictions |
-| POST | `/api/v1/ml/compare` | Compare models |
-| DELETE | `/api/v1/ml/models/{model_id}` | Delete model |
-
-**Interactive API Documentation:** Available locally at `/docs` after starting the backend.
+**[Open ReDoc API Reference](https://nexusai-yqgk.onrender.com/redoc)**
 
 ---
 
-<a id="testing"></a>
+## 🧪 Testing & Verification
 
-## 🧪 Testing
+NexusAI includes an automated backend test suite covering its core functionality.
 
-NexusAI uses Pytest and HTTPX for automated testing.
+**Latest verified test result: 71 passed.**
 
-Run the complete test suite:
+Run the test suite locally:
 
-```powershell
-.\.venv\Scripts\python.exe -m pytest
+```bash
+uv run pytest
 ```
 
-**Latest verified result: 71 tests passed.**
+Additional checks:
 
-Test coverage includes:
-
-- Backend health and configuration.
-- Dataset storage and validation.
-- Data profiling.
-- Dataset API endpoints.
-- Machine learning preprocessing.
-- Classification and regression.
-- Model evaluation.
-- Model persistence.
-- Prediction and inference APIs.
+```bash
+git diff --check
+```
 
 ---
 
-<a id="limitations"></a>
+## ☁️ Deployment
+
+NexusAI is deployed using Render.
+
+| Component | Deployment |
+| :--- | :--- |
+| Frontend | Render Static Site |
+| Backend | Render Web Service |
+| Runtime | Python 3.12 |
+| Backend Server | Uvicorn |
+| API Communication | HTTPS |
+| CORS | Configured for production frontend |
+
+Production endpoints:
+
+- [NexusAI Frontend](https://nexusai-frontend-isd7.onrender.com/)
+- [NexusAI Backend](https://nexusai-yqgk.onrender.com/)
+- [API Health](https://nexusai-yqgk.onrender.com/api/v1/health)
+
+---
 
 ## ⚠️ Important Limitations
 
-- Only CSV datasets are currently supported.
-- The platform focuses on structured tabular data.
-- Dataset and model persistence use the local filesystem.
-- Profiling and training are synchronous operations.
-- Datetime feature columns are detected and excluded with warnings.
-- Default CSV upload limit is 25 MB.
-- The API supports batches of up to 100 prediction records.
-- Future roadmap modules are not implemented.
-- Public production deployment is not currently configured.
+- **Free Hosting:** Render free services may spin down after inactivity, causing slower initial requests.
+- **Local Storage:** Uploaded datasets and trained models use local filesystem storage. Files may not persist across service restarts, redeployments, or instance replacement.
+- **Current Scope:** The deployed application currently supports Data Intelligence and Machine Learning workflows. Future roadmap modules are not implemented in the live application.
 
 ---
 
-<a id="future-scope"></a>
+## 📊 Project Status
 
-## 🔮 Future Scope
-
-Potential future extensions:
-
-- Deep Learning.
-- Computer Vision.
-- Natural Language Processing.
-- Generative AI.
-- Retrieval-Augmented Generation (RAG).
-- Multi-Agent Systems.
-- Reinforcement Learning.
-- MLOps and Model Monitoring.
+| Component | Status |
+| :--- | :--- |
+| Platform Foundation | 🟢 Completed |
+| Data Intelligence | 🟢 Completed |
+| Machine Learning Engine | 🟢 Completed |
+| Frontend Integration | 🟢 Completed |
+| Backend API Integration | 🟢 Completed |
+| Production Deployment | 🟢 Completed |
+| Automated Tests | 🟢 71 Passed |
 
 ---
-
-<a id="author"></a>
 
 ## 👨‍💻 Author
 
+**Aryan Pati**
+
+B.Tech Student | AI, Machine Learning & Data Science
+
+- GitHub: [aryanpati31](https://github.com/aryanpati31)
+- Project: [NexusAI Repository](https://github.com/aryanpati31/NexusAI)
+- Live Application: [Launch NexusAI](https://nexusai-frontend-isd7.onrender.com/)
+
+---
+
 <div align="center">
 
-### Aryan Pati
+**NexusAI — Turning Data into Intelligence.**
 
-**B.Tech — National Institute of Technology, Rourkela**
-
-[![GitHub](https://img.shields.io/badge/GitHub-aryanpati31-181717?style=for-the-badge&logo=github)](https://github.com/aryanpati31)
-
-[View GitHub Profile](https://github.com/aryanpati31) •
-[View NexusAI Repository](https://github.com/aryanpati31/NexusAI)
-
-<br/>
-
-*Built with Python, Machine Learning, and a focus on modular AI engineering.*
+Built with Python, FastAPI, Scikit-learn and Vanilla JavaScript.
 
 </div>
