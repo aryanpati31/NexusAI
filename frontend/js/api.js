@@ -150,3 +150,53 @@ export function deleteDataset(datasetId) {
   });
 }
 
+function jsonRequest(path, method, payload, timeoutMs = CONFIG.REQUEST_TIMEOUT_MS) {
+  return apiRequest(path, {
+    method,
+    timeoutMs,
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function fetchMlAlgorithms() {
+  return apiRequest("/ml/algorithms");
+}
+
+export function inspectMlTarget(payload) {
+  return jsonRequest("/ml/inspect-target", "POST", payload, UPLOAD_AND_PROFILE_TIMEOUT_MS);
+}
+
+export function trainMlModel(payload) {
+  return jsonRequest("/ml/train", "POST", payload, UPLOAD_AND_PROFILE_TIMEOUT_MS);
+}
+
+export function listMlModels() {
+  return apiRequest("/ml/models");
+}
+
+export function getMlModel(modelId) {
+  return apiRequest(`/ml/models/${encodeURIComponent(modelId)}`);
+}
+
+export function predictWithModel(modelId, payload) {
+  return jsonRequest(
+    `/ml/models/${encodeURIComponent(modelId)}/predict`,
+    "POST",
+    payload,
+    UPLOAD_AND_PROFILE_TIMEOUT_MS
+  );
+}
+
+export function compareMlModels(payload) {
+  return jsonRequest("/ml/compare", "POST", payload);
+}
+
+export function deleteMlModel(modelId) {
+  return apiRequest(`/ml/models/${encodeURIComponent(modelId)}`, {
+    method: "DELETE",
+  });
+}
+

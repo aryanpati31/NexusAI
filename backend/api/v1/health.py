@@ -22,8 +22,8 @@ PLATFORM_MODULES: list[ModuleInfo] = [
         id="machine-learning",
         name="Machine Learning Engine",
         phase=2,
-        status="planned",
-        description="Tabular training, cross-validation, and Scikit-learn / XGBoost pipelines.",
+        status="active",
+        description="Tabular training, preprocessing, evaluation, model comparison, and live inference.",
     ),
     ModuleInfo(
         id="deep-learning",

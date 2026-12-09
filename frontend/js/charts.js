@@ -304,3 +304,246 @@ export function renderTypeBreakdownChart(canvas, typeBreakdown) {
   });
 }
 
+/**
+ * Render horizontal feature-importance bar chart from FeatureImportanceResult.
+ */
+export function renderFeatureImportanceChart(canvas, featureImportance) {
+  if (!featureImportance?.available || !Array.isArray(featureImportance.items)) {
+    destroyChart(canvas);
+    return {
+      rendered: false,
+      chart: null,
+      reason: featureImportance?.message || "Feature importance is not available for this model.",
+    };
+  }
+
+  const topItems = featureImportance.items.slice(0, 15);
+  const labels = topItems.map((item) => item.feature);
+  const scores = topItems.map((item) => Number((item.importance * 100).toFixed(2)));
+  if (!isValidSeries(labels, scores)) {
+    destroyChart(canvas);
+    return { rendered: false, chart: null, reason: "No feature importance scores to display." };
+  }
+
+  const chartOptions = baseChartOptions({
+    xTitle: "Relative Importance (%)",
+    horizontal: true,
+  });
+  chartOptions.indexAxis = "y";
+  chartOptions.scales.x.suggestedMax = 100;
+  chartOptions.plugins.tooltip.callbacks = {
+    label(context) {
+      return `${context.parsed?.x ?? 0}%`;
+    },
+  };
+
+  return createOrReplaceChart(canvas, {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [
+        {
+          label: "Importance (%)",
+          data: scores,
+          backgroundColor: THEME.accentIndigo,
+          borderColor: THEME.accentIndigoBorder,
+          borderWidth: 1,
+          borderRadius: 4,
+        },
+      ],
+    },
+    options: chartOptions,
+  });
+}
+
+/**
+ * Render side-by-side comparison chart from ModelCompareResponse.
+ */
+export function renderModelComparisonChart(canvas, compareResponse) {
+  const models = compareResponse?.models;
+  if (!Array.isArray(models) || models.length < 2) {
+    destroyChart(canvas);
+    return { rendered: false, chart: null, reason: "Select at least two compatible models to compare." };
+  }
+
+  const labels = models.map((m) => m.model_name);
+  if (compareResponse.task_type === "classification") {
+    const datasets = [
+      {
+        label: "Accuracy",
+        data: models.map((m) => m.classification_metrics?.accuracy ?? 0),
+        backgroundColor: THEME.accentIndigo,
+      },
+      {
+        label: "Precision",
+        data: models.map((m) => m.classification_metrics?.precision_weighted ?? 0),
+        backgroundColor: THEME.accentCyan,
+      },
+      {
+        label: "Recall",
+        data: models.map((m) => m.classification_metrics?.recall_weighted ?? 0),
+        backgroundColor: THEME.accentEmerald,
+      },
+      {
+        label: "F1",
+        data: models.map((m) => m.classification_metrics?.f1_weighted ?? 0),
+        backgroundColor: THEME.accentAmber,
+      },
+    ];
+
+    const options = baseChartOptions({ xTitle: "Model", yTitle: "Score (0–1)" });
+    options.plugins.legend = {
+      display: true,
+      position: "bottom",
+      labels: { color: THEME.textSecondary, padding: 12 },
+    };
+    options.scales.y.suggestedMax = 1;
+
+    return createOrReplaceChart(canvas, {
+      type: "bar",
+      data: { labels, datasets },
+      options,
+    });
+  }
+
+  const r2Scores = models.map((m) => m.regression_metrics?.r2 ?? 0);
+  const options = baseChartOptions({ xTitle: "Model", yTitle: "R² Score" });
+  options.scales.y.beginAtZero = false;
+  options.plugins.tooltip.callbacks = {
+    afterLabel(context) {
+      const reg = models[context.dataIndex]?.regression_metrics;
+      if (!reg) return "";
+      return `RMSE: ${reg.rmse ?? "—"} | MAE: ${reg.mae ?? "—"}`;
+    },
+  };
+
+  return createOrReplaceChart(canvas, {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [
+        {
+          label: "R²",
+          data: r2Scores,
+          backgroundColor: THEME.accentCyan,
+          borderColor: THEME.accentCyanBorder,
+          borderWidth: 1,
+          borderRadius: 4,
+        },
+      ],
+    },
+    options,
+  });
+}
+
+/**
+ * Render regression Actual vs Predicted scatter plot with ideal y = x line.
+ */
+export function renderActualVsPredictedChart(canvas, regressionMetrics) {
+  const points = regressionMetrics?.actual_vs_predicted;
+  if (!Array.isArray(points) || points.length === 0) {
+    destroyChart(canvas);
+    return { rendered: false, chart: null, reason: "No actual vs. predicted points available." };
+  }
+
+  const scatterData = points.map((pt) => ({ x: pt.actual, y: pt.predicted }));
+  const allVals = points.flatMap((pt) => [pt.actual, pt.predicted]);
+  const minVal = Math.min(...allVals);
+  const maxVal = Math.max(...allVals);
+
+  const options = baseChartOptions({ xTitle: "Actual Value", yTitle: "Predicted Value" });
+  options.scales.x.type = "linear";
+  options.scales.x.beginAtZero = false;
+  options.scales.y.beginAtZero = false;
+  options.plugins.legend = {
+    display: true,
+    position: "bottom",
+    labels: { color: THEME.textSecondary, padding: 12 },
+  };
+
+  return createOrReplaceChart(canvas, {
+    type: "scatter",
+    data: {
+      datasets: [
+        {
+          label: "Test Predictions",
+          data: scatterData,
+          backgroundColor: THEME.accentIndigo,
+          borderColor: THEME.accentIndigoBorder,
+          pointRadius: 4,
+        },
+        {
+          type: "line",
+          label: "Ideal (y = x)",
+          data: [
+            { x: minVal, y: minVal },
+            { x: maxVal, y: maxVal },
+          ],
+          borderColor: THEME.accentCyanBorder,
+          borderDash: [6, 4],
+          borderWidth: 1.5,
+          pointRadius: 0,
+        },
+      ],
+    },
+    options,
+  });
+}
+
+/**
+ * Render regression residuals (Actual - Predicted) vs Predicted scatter plot.
+ */
+export function renderResidualsChart(canvas, regressionMetrics) {
+  const points = regressionMetrics?.actual_vs_predicted;
+  if (!Array.isArray(points) || points.length === 0) {
+    destroyChart(canvas);
+    return { rendered: false, chart: null, reason: "No residual points available." };
+  }
+
+  const residualData = points.map((pt) => ({ x: pt.predicted, y: pt.residual }));
+  const xVals = points.map((pt) => pt.predicted);
+  const minX = Math.min(...xVals);
+  const maxX = Math.max(...xVals);
+
+  const options = baseChartOptions({
+    xTitle: "Predicted Value",
+    yTitle: "Residual (Actual - Predicted)",
+  });
+  options.scales.x.type = "linear";
+  options.scales.x.beginAtZero = false;
+  options.scales.y.beginAtZero = false;
+  options.plugins.legend = {
+    display: true,
+    position: "bottom",
+    labels: { color: THEME.textSecondary, padding: 12 },
+  };
+
+  return createOrReplaceChart(canvas, {
+    type: "scatter",
+    data: {
+      datasets: [
+        {
+          label: "Residuals",
+          data: residualData,
+          backgroundColor: THEME.accentAmber,
+          borderColor: THEME.accentAmberBorder,
+          pointRadius: 4,
+        },
+        {
+          type: "line",
+          label: "Zero Error",
+          data: [
+            { x: minX, y: 0 },
+            { x: maxX, y: 0 },
+          ],
+          borderColor: THEME.accentEmerald,
+          borderDash: [5, 4],
+          borderWidth: 1.5,
+          pointRadius: 0,
+        },
+      ],
+    },
+    options,
+  });
+}
+

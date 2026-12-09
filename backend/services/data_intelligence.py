@@ -33,7 +33,7 @@ _TOP_VALUES_LIMIT = 10
 _HISTOGRAM_MAX_BINS = 10
 
 
-def _safe_float(value: Any) -> float | None:
+def safe_float(value: Any) -> float | None:
     """Convert scalar to a finite float, turning NaN/NaT/Inf into None."""
     if value is None or pd.isna(value):
         return None
@@ -46,7 +46,10 @@ def _safe_float(value: Any) -> float | None:
     return round(numeric, 6)
 
 
-def _safe_cell_value(value: Any) -> str | int | float | bool | None:
+_safe_float = safe_float
+
+
+def safe_cell_value(value: Any) -> str | int | float | bool | None:
     """Convert a DataFrame cell into a strictly JSON-safe primitive."""
     if value is None or pd.isna(value):
         return None
@@ -62,7 +65,10 @@ def _safe_cell_value(value: Any) -> str | int | float | bool | None:
     return str(value)
 
 
-def _detect_logical_type(series: pd.Series) -> LogicalType:
+_safe_cell_value = safe_cell_value
+
+
+def detect_logical_type(series: pd.Series) -> LogicalType:
     """Classify a Pandas Series into numeric, boolean, datetime, or categorical."""
     if pd.api.types.is_bool_dtype(series):
         return "boolean"
@@ -83,6 +89,9 @@ def _detect_logical_type(series: pd.Series) -> LogicalType:
             return "datetime"
 
     return "categorical"
+
+
+_detect_logical_type = detect_logical_type
 
 
 def _compute_numeric_stats(series: pd.Series) -> tuple[NumericStats, ChartSeries | None]:
@@ -164,11 +173,17 @@ class DataIntelligenceService:
         self.max_profile_columns = max_profile_columns
 
     def _read_csv_with_limits(
-        self, csv_path: Path, row_limit: int | None = None
+        self,
+        csv_path: Path,
+        row_limit: int | None = None,
+        max_rows_override: int | None = None,
     ) -> pd.DataFrame:
         """Read a CSV safely while enforcing configured column and row bounds."""
         encodings = ("utf-8-sig", "latin-1")
         last_decode_error: Exception | None = None
+        effective_max_rows = (
+            max_rows_override if max_rows_override is not None else self.max_profile_rows
+        )
 
         for encoding in encodings:
             try:
@@ -196,7 +211,7 @@ class DataIntelligenceService:
                     )
 
                 nrows_to_read = (
-                    row_limit if row_limit is not None else self.max_profile_rows + 1
+                    row_limit if row_limit is not None else effective_max_rows + 1
                 )
                 df = pd.read_csv(
                     csv_path,
@@ -206,11 +221,11 @@ class DataIntelligenceService:
                     on_bad_lines="error",
                 )
 
-                if row_limit is None and len(df) > self.max_profile_rows:
+                if row_limit is None and len(df) > effective_max_rows:
                     raise NexusAIError(
                         message=(
-                            f"Dataset exceeds the maximum profiling limit of "
-                            f"{self.max_profile_rows} rows."
+                            f"Dataset exceeds the maximum allowed limit of "
+                            f"{effective_max_rows} rows."
                         ),
                         status_code=status.HTTP_400_BAD_REQUEST,
                         error_code="ROW_LIMIT_EXCEEDED",
@@ -241,6 +256,12 @@ class DataIntelligenceService:
             status_code=status.HTTP_400_BAD_REQUEST,
             error_code="INVALID_CSV_ENCODING",
         ) from last_decode_error
+
+    def load_dataframe(
+        self, csv_path: Path, max_rows: int | None = None
+    ) -> pd.DataFrame:
+        """Load a validated CSV DataFrame using shared parsing and size guardrails."""
+        return self._read_csv_with_limits(csv_path, max_rows_override=max_rows)
 
     def validate_csv(self, csv_path: Path) -> None:
         """Validate that a stored CSV is parseable and within profiling limits."""

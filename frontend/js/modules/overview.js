@@ -29,7 +29,7 @@ export function renderOverview(container, state, navigateTo) {
     {
       label: "Platform Modules",
       value: `${modules.length} Domains`,
-      meta: "Phase 1 Foundation Active",
+      meta: `${modules.filter((m) => m.status === "active").length} Active · Phase 2 Live`,
     },
   ];
 
@@ -80,17 +80,22 @@ export function renderOverview(container, state, navigateTo) {
       <div class="card">
         <div class="section-header">
           <div>
-            <h2 class="section-title">Next Milestone: Data Intelligence</h2>
-            <p class="section-subtitle">Milestone 1.2 unlocks interactive EDA</p>
+            <h2 class="section-title">Active Workspaces: Phase 1 & Phase 2</h2>
+            <p class="section-subtitle">Data Intelligence & Machine Learning Engine are live</p>
           </div>
-          <span class="nav-tag nav-tag-progress">Up Next</span>
+          <span class="nav-tag nav-tag-active">Phase 2 Active</span>
         </div>
         <p class="module-desc" style="margin-bottom: 16px;">
-          The core FastAPI foundation, configuration loader, logging, CORS middleware, and dark dashboard shell are ready. Next, we will build dataset upload, local file storage, Pandas profiling, and Chart.js visualizations.
+          Upload and profile CSV datasets in Data Intelligence, then reuse them directly in the Machine Learning Engine to train Scikit-learn pipelines, inspect metrics and feature importance, compare models, and run live predictions.
         </p>
-        <button id="goto-data-intel-btn" class="btn btn-primary" type="button">
-          Preview Data Intelligence Module
-        </button>
+        <div class="ml-pill-row">
+          <button id="goto-data-intel-btn" class="btn btn-secondary btn-sm" type="button">
+            Open Data Intelligence
+          </button>
+          <button id="goto-ml-engine-btn" class="btn btn-primary btn-sm" type="button">
+            Open Machine Learning Engine
+          </button>
+        </div>
       </div>
     </section>
 
@@ -124,6 +129,11 @@ export function renderOverview(container, state, navigateTo) {
   const gotoBtn = container.querySelector("#goto-data-intel-btn");
   if (gotoBtn) {
     gotoBtn.addEventListener("click", () => navigateTo("data-intelligence"));
+  }
+
+  const gotoMlBtn = container.querySelector("#goto-ml-engine-btn");
+  if (gotoMlBtn) {
+    gotoMlBtn.addEventListener("click", () => navigateTo("machine-learning"));
   }
 
   container.querySelectorAll("[data-module-id]").forEach((card) => {

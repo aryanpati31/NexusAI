@@ -41,9 +41,9 @@ export const NAV_SECTIONS = [
       {
         id: "machine-learning",
         label: "Machine Learning",
-        subtitle: "Phase 2 · Scikit-learn & XGBoost modeling pipelines",
-        badge: "P2",
-        badgeTone: "planned",
+        subtitle: "Phase 2 · Scikit-learn training, evaluation, comparison & inference",
+        badge: "Live",
+        badgeTone: "active",
       },
       {
         id: "deep-learning",
@@ -117,8 +117,8 @@ export const DEFAULT_MODULES = [
     id: "machine-learning",
     name: "Machine Learning Engine",
     phase: 2,
-    status: "planned",
-    description: "Tabular training, cross-validation, and Scikit-learn / XGBoost pipelines.",
+    status: "active",
+    description: "Tabular training, evaluation, model comparison, and live inference.",
   },
   {
     id: "deep-learning",

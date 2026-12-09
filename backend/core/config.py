@@ -37,6 +37,8 @@ class Settings(BaseSettings):
     preview_row_limit: int = Field(default=10, ge=1, le=100)
     max_profile_rows: int = Field(default=100_000, ge=100, le=5_000_000)
     max_profile_columns: int = Field(default=200, ge=1, le=2_000)
+    max_train_rows: int = Field(default=50_000, ge=20, le=100_000)
+    max_ohe_categories: int = Field(default=50, ge=2, le=500)
 
     @property
     def max_upload_size_bytes(self) -> int:
@@ -47,6 +49,11 @@ class Settings(BaseSettings):
     def uploads_dir(self) -> Path:
         """Return the directory path used for storing uploaded datasets."""
         return Path(self.data_dir) / "uploads"
+
+    @property
+    def models_dir(self) -> Path:
+        """Return the directory path used for storing trained ML models."""
+        return Path(self.data_dir) / "models"
 
     @property
     def cors_origins(self) -> list[str]:

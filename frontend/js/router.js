@@ -5,6 +5,7 @@
 import { destroyAllCharts } from "./charts.js";
 import { NAV_SECTIONS } from "./config.js";
 import { renderDataIntelligence } from "./modules/data_intelligence.js";
+import { renderMlEngine } from "./modules/ml_engine.js";
 import { renderOverview } from "./modules/overview.js";
 import { renderPlaceholderModule } from "./modules/placeholders.js";
 
@@ -36,6 +37,8 @@ export function renderRoute(routeId, elements, state, navigateTo) {
     renderOverview(elements.workspace, state, navigateTo);
   } else if (activeItem.id === "data-intelligence") {
     renderDataIntelligence(elements.workspace, state, navigateTo);
+  } else if (activeItem.id === "machine-learning") {
+    renderMlEngine(elements.workspace, state, navigateTo);
   } else {
     renderPlaceholderModule(elements.workspace, activeItem.id, state, navigateTo);
   }

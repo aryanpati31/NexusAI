@@ -13,9 +13,11 @@ __pycache__/
 .env.local
 .env.*.local
 
-# Runtime data & uploaded datasets
+# Runtime data, uploaded datasets, and trained models
 backend/data/uploads/*
 !backend/data/uploads/.gitkeep
+backend/data/models/*
+!backend/data/models/.gitkeep
 
 # OS & editor files
 .DS_Store

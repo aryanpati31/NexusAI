@@ -47,6 +47,10 @@ def test_health_endpoint_returns_expected_contract(client: TestClient) -> None:
     assert data_intel["phase"] == 1
     assert data_intel["status"] == "active"
 
+    ml_mod = next(m for m in modules if m["id"] == "machine-learning")
+    assert ml_mod["phase"] == 2
+    assert ml_mod["status"] == "active"
+
 
 def test_health_endpoint_allows_configured_cors_origin(client: TestClient) -> None:
     origin = "http://127.0.0.1:5500"
